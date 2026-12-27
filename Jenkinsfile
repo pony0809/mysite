@@ -6,7 +6,7 @@ pipeline {
             steps { sh 'grep -q "陳惟昱" index.html' }
         }
         stage('打包') {
-            steps { sh 'docker build -t mysite:$BUILD_NUMBER .' }
+            steps { sh 'docker build --provenance=false --sbom=false -t mysite:$BUILD_NUMBER .' }
         }
         stage('測試網頁') {
             steps {
